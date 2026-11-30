@@ -1,7 +1,12 @@
 HELP.md
-HELP.md
 .gradle
 .env
+.env.local
+.env.production
+*.pem
+
+!.env.production.example
+
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
