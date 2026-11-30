@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
@@ -14,15 +15,14 @@ const navLinkClass =
 const actionButtonClass =
   "inline-flex h-[42px] cursor-pointer items-center justify-center rounded-lg border border-white bg-[#2563EB] px-4 text-[14px] leading-[17px] font-extrabold hover:bg-[#1d4ed8]";
 
-function NavLink({
-  href,
-  exact = false,
-  children,
-}: {
+type NavLinkProps = {
   href: string;
   exact?: boolean;
   children: React.ReactNode;
-}) {
+};
+
+// usePathname을 쓰는 부분: 현재 경로를 보고 활성 상태를 계산
+function ActiveNavLink({ href, exact = false, children }: NavLinkProps) {
   const pathname = usePathname();
   const isActive = exact
     ? pathname === href
@@ -37,6 +37,21 @@ function NavLink({
     >
       {children}
     </Link>
+  );
+}
+
+// 바깥: Suspense fallback으로 활성 표시 없는 링크를 먼저 그림
+function NavLink(props: NavLinkProps) {
+  return (
+    <Suspense
+      fallback={
+        <Link href={props.href} className={navLinkClass}>
+          {props.children}
+        </Link>
+      }
+    >
+      <ActiveNavLink {...props} />
+    </Suspense>
   );
 }
 
