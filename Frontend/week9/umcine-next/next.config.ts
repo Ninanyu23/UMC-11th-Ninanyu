@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "http://16.176.27.101:8080/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
