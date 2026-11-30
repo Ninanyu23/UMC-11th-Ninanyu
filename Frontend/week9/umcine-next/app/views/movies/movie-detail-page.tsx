@@ -198,7 +198,7 @@ export function MovieDetailPage() {
             className="inline-flex items-center gap-1 self-start text-[13px] font-bold"
           >
             <MaskIcon src="/icons/chevron-left.svg" className="size-6" />
-            지금 인기 있는 영화
+            영화 목록
           </Link>
 
           <div className="flex max-w-[800px] flex-col gap-2 text-white">

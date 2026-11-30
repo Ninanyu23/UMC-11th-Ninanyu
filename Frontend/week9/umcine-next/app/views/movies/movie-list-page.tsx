@@ -26,7 +26,7 @@ export function MovieListPage() {
     <div className="app">
       <main className="app__content">
         <div className="app__content_inner">
-          <h1 className="app__title">영화 목록</h1>
+          <h1 className="app__title">지금 인기 있는 영화</h1>
 
           {moviesQuery.isPending ? (
             <p>영화 목록을 불러오는 중이에요.</p>
